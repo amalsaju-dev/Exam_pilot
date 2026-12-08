@@ -6,7 +6,7 @@ from rest_framework.generics import CreateAPIView,RetrieveUpdateAPIView
 
 from accounts.models import TrainerProfile
 
-from accounts.serializer import UserSerializer,TrainerProfileSerializer,StudentProfileSerializer
+from accounts.serializer import UserSerializer,TrainerProfileSerializer
 
 from rest_framework import authentication,permissions
 

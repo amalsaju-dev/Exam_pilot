@@ -36,6 +36,8 @@ class AssessmentRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     def get_queryset(self):
 
         return Assessment.objects.filter(tutor = self.request.user)
+
+    
         
 
     
