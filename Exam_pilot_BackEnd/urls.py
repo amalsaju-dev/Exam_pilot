@@ -30,36 +30,45 @@ from Question_management.views import (QuestionCreateView,QuestionRetrieveUpdate
 
 from submission_management.views import (
     SubmissionListCreateView,
-    StudentAnswerListCreateView
+    StudentAnswerListCreateView,SubmitAssessmentView,EvaluateSubmissionView,SubmissionDetailView
 )
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    #user Sign up View
-    path('sign/up/',UserSignUpView.as_view()),
+    # User signup
+    path('sign/up/', UserSignUpView.as_view()),
 
-    #retrieve
-    path("trainer/profile/", TrainerProfileView.as_view()),
+    # Trainer profile
+    path('trainer/profile/', TrainerProfileView.as_view()),
 
-    #token
-    path("token/",ObtainAuthToken.as_view()),
+    # Token
+    path('token/', ObtainAuthToken.as_view()),
 
-    #ASSESSMENT
+    # Assessment
+    path('assessments/', AssessmentListCreateView.as_view()),
+    path(
+        'assessments/<int:pk>/',
+        AssessmentRetrieveUpdateDeleteView.as_view()
+    ),
 
-    path("assessments/",AssessmentListCreateView.as_view()),
+    # Questions
+    path('questions/<int:pk>/add/', QuestionCreateView.as_view()),
+    path('questions/<int:pk>/', QuestionRetrieveUpdateDestroyView.as_view()),
 
-    path("assessments/<int:pk>/",AssessmentRetrieveUpdateDeleteView.as_view()),
-
-    #Question
-
-    path("questions/<int:pk>/add/",QuestionCreateView.as_view()),
-    path("questions/<int:pk>/",QuestionRetrieveUpdateDestroyView.as_view()),
-
-    #submission
+    # Submission
     path('submission/', SubmissionListCreateView.as_view()),
 
+    # Student Answers
     path('answers/<int:pk>/', StudentAnswerListCreateView.as_view()),
 
+    # Submit Assessment
+    path(
+        'submission/<int:pk>/submit/',SubmitAssessmentView.as_view()),
+
+    # Evaluate Assessment
+    path('submission/<int:pk>/evaluate/',EvaluateSubmissionView.as_view()),
+
+    path('submission/<int:pk>/', SubmissionDetailView.as_view()),
 ]

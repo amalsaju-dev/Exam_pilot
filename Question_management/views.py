@@ -14,19 +14,25 @@ from rest_framework import authentication,permissions
 
 class QuestionCreateView(CreateAPIView):
 
-    authentication_classes = [authentication.TokenAuthentication]
+    authentication_classes = [
+        authentication.TokenAuthentication
+    ]
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [
+        permissions.IsAuthenticated
+    ]
 
     serializer_class = QuestionSerializer
 
     def perform_create(self, serializer):
-         
-         assessment_id = self.kwargs.get("pk")
 
-         assessment_object = get_object_or_404(Assessment,id=assessment_id)
+        assessment = get_object_or_404(
+            Assessment,
+            id=self.kwargs["pk"],
+            tutor=self.request.user
+        )
 
-         return serializer.save(assessment = assessment_object)
+        serializer.save(assessment=assessment)
 
 class QuestionRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
 
